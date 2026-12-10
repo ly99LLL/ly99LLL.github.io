@@ -10,6 +10,7 @@
 | --- | --- | --- |
 | **口袋引力 Pocket Gravity** | 四向牵引、教学关卡、BFS 可解性 | [页面案例](https://ly99lll.github.io/#pocket-gravity) · [在线试玩](https://ly99lll.github.io/games/pocket-gravity/) |
 | **满单！ FULL CART** | 订单目标、合成操作与难度节奏 | [页面案例](https://ly99lll.github.io/#full-cart) · [在线试玩](https://ly99lll.github.io/games/full-cart/) |
+| **烽烟四起 Rise of Flames** | 「守·望」赛题 → 多步操作链、提示分层 | [页面案例](https://ly99lll.github.io/#rise-of-flames) · [作品页](https://atompie.osgame.org/assets/1400) · [开源仓库](https://atomgit.com/melonLi/riseOfFlames) |
 | **拆布 UNRAVEL** | 一笔路线、逐针反馈与穿叠信息 | [页面图文](https://ly99lll.github.io/#unravel)；**无试玩入口** |
 
 ![口袋引力 H5 原型截图](assets/pocket-gravity.webp)
