@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#f7ead0">
+<meta name="description" content="满单！FULL CART —— 合并装箱 × 订单交付，竖屏零倒计时解压小游戏">
+<title>满单！FULL CART · 50关水果版</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="playfield">
+    <canvas id="scene" aria-label="游戏画面"></canvas>
+    <section id="orders" aria-label="订单区"></section>
+    <div id="tutorials" class="hidden" aria-hidden="true">
+      <div class="tut-bubble" id="tut-1">点果箱里的<b>任意位置</b>，水果就会掉到那里</div>
+      <div class="tut-bubble" id="tut-2"><b>合成出来的水果</b>会被订单自动装箱 —— 投放的水果不会</div>
+    </div>
+  </div>
+
+  <header id="hud" class="hidden">
+    <button id="btn-back" class="icon-btn" aria-label="返回标题">←</button>
+    <div id="hud-level"><span id="hud-level-num">LEVEL 1</span><span id="hud-level-name">第一单</span></div>
+    <div class="hud-right">
+      <button id="btn-hud-levels" class="icon-btn txt-btn" aria-label="打开选关">选关</button>
+      <button id="btn-sound" class="icon-btn" aria-label="音效开关">♪</button>
+    </div>
+  </header>
+
+  <footer id="bottombar" class="hidden">
+    <div class="bar-row">
+      <div id="drops-pill" class="drops-pill" title="剩余投放 / 总投放">
+        <span class="drop-icon"></span>
+        <span id="drops-text">投放 8/8</span>
+        <span id="drops-hint" class="hidden">+1</span>
+      </div>
+      <div class="bar-actions">
+        <button id="btn-undo" class="bar-btn" aria-label="撤销上一步（无限次）">撤销 <b id="undo-count">∞</b></button>
+        <button id="btn-retry" class="bar-btn">重开</button>
+      </div>
+    </div>
+    <nav id="level-dots" class="level-nav" aria-label="关卡导航">
+      <button id="btn-prev-level" aria-label="上一关">← 上一关</button>
+      <button id="btn-current-level" aria-label="当前关卡，点击选关">1 / 50 · 选关</button>
+      <button id="btn-next-level" aria-label="下一关">下一关 →</button>
+    </nav>
+  </footer>
+
+  <!-- 标题页 -->
+  <section id="screen-title" class="screen">
+    <div class="title-wrap">
+      <canvas id="logo-canvas" width="600" height="420"></canvas>
+      <div class="title-tagline">合并装箱 × 订单交付</div>
+      <div class="title-rules"><span>PUT</span><i>→</i><span>MERGE</span><i>→</i><span>SHIP</span></div>
+      <button id="btn-play" class="btn btn-primary btn-big">PLAY · 继续</button>
+      <div class="panel-row">
+        <button id="btn-levels" class="btn btn-ghost">选关</button>
+        <button id="btn-sound-title" class="btn btn-ghost">音效：开</button>
+      </div>
+      <div class="title-foot">没有倒计时 · 没有体力 · 只有满单</div>
+    </div>
+  </section>
+
+  <!-- 选关 -->
+  <section id="screen-levels" class="screen hidden">
+    <div class="levels-wrap">
+      <h2>自由选关</h2>
+      <div class="levels-sub">全关解锁 · 难易交替 · 随时重玩</div>
+      <nav id="chapter-tabs" class="chapter-tabs" aria-label="章节"></nav>
+      <div id="chapter-label" class="chapter-label"></div>
+      <div id="level-grid" class="level-grid"></div>
+      <button id="btn-levels-back" class="btn btn-ghost">返回</button>
+    </div>
+  </section>
+
+  <!-- 通关面板 -->
+  <section id="panel-win" class="panel hidden">
+    <div class="panel-card win-card">
+      <div class="panel-tag">打包完成!</div>
+      <div id="win-stars" class="stars" aria-label="星级"></div>
+      <div class="stat-row">
+        <div class="stat"><span id="win-drops">8</span><small>剩余投放</small></div>
+        <div class="stat"><span id="win-chain">x2</span><small>最大连锁</small></div>
+        <div class="stat"><span id="win-score">150</span><small>得分</small></div>
+      </div>
+      <div id="win-msg" class="panel-msg">PERFECT</div>
+      <button id="btn-next" class="btn btn-primary btn-big">下一关</button>
+      <div class="panel-row">
+        <button id="btn-win-replay" class="btn btn-ghost">重玩</button>
+        <button id="btn-win-levels" class="btn btn-ghost">选关</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 失败面板 -->
+  <section id="panel-lose" class="panel hidden">
+    <div class="panel-card lose-card">
+      <div class="panel-tag" id="lose-title">箱子满了!</div>
+      <div class="panel-desc" id="lose-desc">水果顶出了危险线。</div>
+      <div id="lose-gaps" class="gap-list"></div>
+      <button id="btn-lose-retry" class="btn btn-primary btn-big">重开</button>
+      <div class="panel-row">
+        <button id="btn-lose-undo" class="btn btn-ghost">撤销 ∞</button>
+        <button id="btn-lose-levels" class="btn btn-ghost">选关</button>
+      </div>
+    </div>
+  </section>
+
+  <button id="btn-atlas" class="atlas-trigger" aria-haspopup="dialog" aria-controls="panel-atlas">水果合成图鉴</button>
+  <section id="panel-atlas" class="panel hidden" role="dialog" aria-modal="true" aria-labelledby="atlas-title">
+    <div class="panel-card atlas-card">
+      <h2 id="atlas-title">两颗相同，合成下一种</h2>
+      <p class="atlas-rule">看水果认种类，按箭头看合成顺序</p>
+      <div id="atlas-chain" class="atlas-chain" aria-label="樱桃、葡萄、柠檬、桃子、椰子、西瓜的合成顺序"></div>
+      <div class="atlas-example">两颗樱桃 → 葡萄，两串葡萄 → 柠檬</div>
+      <p class="atlas-note">订单只收合成出来的水果，直接投下的不交单。<br>西瓜是最后一种，两颗西瓜合并后消除得分。</p>
+      <button id="btn-atlas-close" class="btn btn-ghost">明白了 · 返回</button>
+    </div>
+  </section>
+
+  <!-- 全通关面板 -->
+  <section id="panel-allclear" class="panel hidden">
+    <div class="panel-card allclear-card">
+      <div class="panel-tag">全部订单完成!</div>
+      <div class="allclear-sub">整箱出货，一单不剩</div>
+      <div id="allclear-stars" class="all-stars"></div>
+      <button id="btn-again" class="btn btn-primary btn-big">再玩一遍</button>
+      <button id="btn-allclear-levels" class="btn btn-ghost">选关</button>
+    </div>
+  </section>
+</div>
+
+<script src="js/engine.js"></script>
+<script src="js/levels.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/fruit-art.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
